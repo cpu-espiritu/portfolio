@@ -1,0 +1,115 @@
+@import "tailwindcss";
+
+/* =========================================================================
+   Portfolio Design System — Exaggerated Minimalism + Scarlet accent
+   Style:  Bold minimalism, oversized type, high contrast, negative space
+   Fonts:  Space Grotesk (display) / Archivo (body)
+   Accent: Scarlet red, used sparingly (links, CTA, marks, focus ring)
+   Motion: Low — 150–300ms, prefers-reduced-motion respected
+   ========================================================================= */
+
+:root {
+  /* Neutral base (zinc) */
+  --background: #fafafa;
+  --foreground: #09090b;
+  --card: #ffffff;
+  --card-foreground: #09090b;
+  --muted: #f4f4f5;
+  --muted-foreground: #52525b;
+  --border: #e4e4e7;
+
+  /* Ink scale for headings / secondary text */
+  --primary: #18181b;
+  --on-primary: #ffffff;
+  --secondary: #3f3f46;
+
+  /* Scarlet accent — sparing use */
+  --accent: #d92d20;        /* fills / CTA background (white text ~4.6:1) */
+  --accent-strong: #c0221c; /* accent-colored TEXT on light bg (~5.5:1) */
+  --accent-hover: #b42318;
+  --on-accent: #ffffff;
+
+  --ring: #d92d20;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #09090b;
+    --foreground: #fafafa;
+    --card: #101012;
+    --card-foreground: #fafafa;
+    --muted: #18181b;
+    --muted-foreground: #a1a1aa;
+    --border: #27272a;
+
+    --primary: #fafafa;
+    --on-primary: #09090b;
+    --secondary: #d4d4d8;
+
+    --accent: #ff5247;        /* brighter scarlet for dark surfaces */
+    --accent-strong: #ff6b5e; /* accent text on near-black */
+    --accent-hover: #ff6b5e;
+    --on-accent: #09090b;
+
+    --ring: #ff5247;
+  }
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+
+  --color-primary: var(--primary);
+  --color-on-primary: var(--on-primary);
+  --color-secondary: var(--secondary);
+
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-accent-hover: var(--accent-hover);
+  --color-on-accent: var(--on-accent);
+
+  --color-ring: var(--ring);
+
+  --font-sans: var(--font-archivo);
+  --font-display: var(--font-space-grotesk);
+
+  /* Spacing scale — standard (density 4/10) */
+  --spacing-section: 6rem;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Display headings use the geometric grotesk, tight tracking */
+h1, h2, h3, .font-display {
+  font-family: var(--font-display), var(--font-sans), sans-serif;
+  letter-spacing: -0.03em;
+}
+
+/* Visible focus ring for keyboard nav (never removed) */
+:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* Low-motion by design; fully disable for reduced-motion users */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

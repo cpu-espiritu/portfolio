@@ -38,8 +38,8 @@ function ArrowUpRight() {
 function Prose({ heading, children }: { heading: string; children: React.ReactNode }) {
   return (
     <section>
-      <h2 className="font-display text-2xl font-semibold tracking-tight">{heading}</h2>
-      <p className="mt-4 leading-relaxed text-muted-foreground">{children}</p>
+      <h2 className="font-display text-3xl font-semibold tracking-tight">{heading}</h2>
+      <p className="mt-4 text-lg leading-relaxed text-muted-foreground">{children}</p>
     </section>
   );
 }
@@ -47,7 +47,7 @@ function Prose({ heading, children }: { heading: string; children: React.ReactNo
 function BulletList({ heading, items }: { heading: string; items: string[] }) {
   return (
     <section>
-      <h2 className="font-display text-2xl font-semibold tracking-tight">{heading}</h2>
+      <h2 className="font-display text-3xl font-semibold tracking-tight">{heading}</h2>
       <ul className="mt-4 flex flex-col gap-3">
         {items.map((item) => (
           <li key={item} className="flex gap-3 text-muted-foreground">
@@ -55,7 +55,7 @@ function BulletList({ heading, items }: { heading: string; items: string[] }) {
               aria-hidden="true"
               className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent"
             />
-            <span className="leading-relaxed">{item}</span>
+            <span className="text-lg leading-relaxed">{item}</span>
           </li>
         ))}
       </ul>
@@ -77,46 +77,46 @@ export default async function CaseStudy({
   return (
     <div className="flex flex-1 flex-col bg-background text-foreground">
       <header className="border-b border-border">
-        <div className="mx-auto w-full max-w-3xl px-6 py-4">
+        <div className="mx-auto w-full max-w-4xl px-6 py-4">
           <Link
             href="/#work"
-            className="text-sm text-muted-foreground transition-colors hover:text-foreground"
+            className="text-base text-muted-foreground transition-colors hover:text-foreground"
           >
             ← Back to work
           </Link>
         </div>
       </header>
 
-      <article className="mx-auto w-full max-w-3xl px-6 py-16 sm:py-24">
-        <p className="font-mono text-xs font-medium uppercase tracking-widest text-accent-strong">
+      <article className="mx-auto w-full max-w-4xl px-6 py-16 sm:py-24">
+        <p className="font-mono text-sm font-medium uppercase tracking-widest text-accent-strong">
           Case study · {project.year}
         </p>
-        <h1 className="mt-4 font-display text-4xl font-bold tracking-tight sm:text-6xl">
+        <h1 className="mt-4 font-display text-5xl font-bold tracking-tight sm:text-7xl">
           {project.title}
         </h1>
-        <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground">
+        <p className="mt-6 max-w-3xl text-xl leading-relaxed text-muted-foreground">
           {project.summary}
         </p>
 
         {/* Meta + links */}
         <div className="mt-10 grid gap-6 border-y border-border py-6 sm:grid-cols-3">
           <div>
-            <p className="font-mono text-xs uppercase tracking-widest text-muted-foreground">
+            <p className="font-mono text-sm uppercase tracking-widest text-muted-foreground">
               Role
             </p>
-            <p className="mt-1 font-medium">{project.role}</p>
+            <p className="mt-1 text-lg font-medium">{project.role}</p>
           </div>
           <div>
-            <p className="font-mono text-xs uppercase tracking-widest text-muted-foreground">
+            <p className="font-mono text-sm uppercase tracking-widest text-muted-foreground">
               Stack
             </p>
-            <p className="mt-1 font-medium">{project.stack.join(", ")}</p>
+            <p className="mt-1 text-lg font-medium">{project.stack.join(", ")}</p>
           </div>
           <div>
-            <p className="font-mono text-xs uppercase tracking-widest text-muted-foreground">
+            <p className="font-mono text-sm uppercase tracking-widest text-muted-foreground">
               Links
             </p>
-            <div className="mt-1 flex flex-col gap-1 text-sm font-medium">
+            <div className="mt-1 flex flex-col gap-1 text-base font-medium">
               {project.demoUrl && (
                 <a
                   href={project.demoUrl}
@@ -150,10 +150,10 @@ export default async function CaseStudy({
             <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-border bg-border sm:grid-cols-5">
               {cs.metrics.map((m) => (
                 <div key={m.label} className="flex flex-col gap-1 bg-card p-5">
-                  <dt className="order-2 text-xs leading-snug text-muted-foreground">
+                  <dt className="order-2 text-sm leading-snug text-muted-foreground">
                     {m.label}
                   </dt>
-                  <dd className="order-1 font-display text-3xl font-bold tracking-tight text-accent-strong">
+                  <dd className="order-1 font-display text-4xl font-bold tracking-tight text-accent-strong">
                     {m.value}
                   </dd>
                 </div>
@@ -172,7 +172,7 @@ export default async function CaseStudy({
                   aria-hidden="true"
                   className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent"
                 />
-                <span className="leading-relaxed">{item}</span>
+                <span className="text-lg leading-relaxed">{item}</span>
               </li>
             ))}
           </ul>
@@ -181,14 +181,18 @@ export default async function CaseStudy({
         {/* Narrative case study — only the sections that exist */}
         {cs && (
           <div className="mt-12 flex flex-col gap-12">
-            {cs.context && <Prose heading="Context">{cs.context}</Prose>}
+            {cs.context && <Prose heading="Context & Problem">{cs.context}</Prose>}
             {cs.solution && <Prose heading="Solution">{cs.solution}</Prose>}
-            {cs.contribution && (
-              <BulletList heading="My contribution" items={cs.contribution} />
+            {cs.architecture && (
+              <Prose heading="Architecture & System Design">{cs.architecture}</Prose>
             )}
-            {cs.challenges && <Prose heading="Challenges">{cs.challenges}</Prose>}
-            {cs.learning && <Prose heading="What I learned">{cs.learning}</Prose>}
-            {cs.roadmap && <Prose heading="Future roadmap">{cs.roadmap}</Prose>}
+            {cs.contribution && <BulletList heading="My Role" items={cs.contribution} />}
+            {cs.impact && (
+              <Prose heading="Impact & Business Value">{cs.impact}</Prose>
+            )}
+            {cs.learnings && (
+              <Prose heading="Learnings & Improvements">{cs.learnings}</Prose>
+            )}
           </div>
         )}
 

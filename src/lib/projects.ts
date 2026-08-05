@@ -1,12 +1,12 @@
 export type CaseStudy = {
-  context?: string;
-  solution?: string;
-  challenges?: string;
-  learning?: string;
-  roadmap?: string;
-  /* For team projects: what I personally owned */
-  contribution?: string[];
-  /* Optional "by the numbers" strip */
+  /* Narrative sections — render in this order, each only if present */
+  context?: string; // Context & Problem
+  solution?: string; // Solution
+  architecture?: string; // Architecture & System Design
+  contribution?: string[]; // My Role (bullet list)
+  impact?: string; // Impact & Business Value
+  learnings?: string; // Learnings & Improvements
+  /* Optional "by the numbers" strip (shown above the narrative) */
   metrics?: { value: string; label: string }[];
 };
 
@@ -31,18 +31,18 @@ export const projects: Project[] = [
     slug: "campus-accessibility-map",
     title: "Campus Accessibility Map",
     summary:
-      "A real-time campus accessibility mapping platform built with a 6-person agile team — React 19, Supabase, and Leaflet — surfacing live lift and ramp status and routing alerts to the students who need them.",
+      "A real-time campus accessibility mapping platform built with a 6-person agile team, React, Supabase, and Leaflet, providing live lift, ramp, accessibility feature status alerts to the students who need them.",
     year: "2026",
-    stack: ["React 19", "Supabase", "Leaflet.js", "Vite", "Vitest", "Playwright"],
+    stack: ["React", "Supabase", "Leaflet.js", "Vite", "Vitest", "Playwright"],
     tags: ["Full-stack", "Realtime", "Accessibility"],
     role: "Team of 6 · Agile",
     highlights: [
-      "Built a full-stack campus accessibility mapping app with React 19, Supabase (PostgreSQL + Auth + Realtime) and Leaflet.js, as part of a 6-person agile team.",
+      "Built a full-stack campus accessibility mapping app with React, Supabase (PostgreSQL + Auth + Realtime) and Leaflet.js, as part of a 6-person agile team, taking ownership of the notification system and moderation platform.",
       "Designed a real-time notification system on Supabase PostgreSQL replication, delivering instant in-app alerts based on personalised accessibility preferences with no page refresh.",
-      "Engineered a two-path notification architecture — reporter-specific alerts vs preference-matched broadcasts — with bulk-insert optimisation to avoid duplicate messages.",
+      "Engineered a two-path notification architecture, reporter-specific alerts vs preference-matched broadcasts, with bulk-insert optimisation to avoid duplicate messages.",
       "Implemented row-level security policies enforcing role-based access across three user tiers (user, moderator, admin) with granular INSERT/SELECT/UPDATE/DELETE control.",
       "Built a community moderation platform for accessibility officers to verify, reject and resolve reports, cascading status changes to map markers in real time.",
-      "Applied ARIA attributes and semantic HTML to meet WCAG 2.1 AA, tested with VoiceOver and axe-core across a 67-test Vitest + Playwright suite.",
+      "Applied ARIA attributes and semantic HTML to meet WCAG 2.1 AA, tested with VoiceOver, keyboard-only, and axe-core across a 67-test Vitest + Playwright suite.",
     ],
     caseStudy: {
       metrics: [
@@ -65,7 +65,7 @@ export const projects: Project[] = [
         "Accessibility implementation — ARIA attributes, keyboard navigation, and screen-reader compatibility.",
         "Debugging and resolving merge conflicts across shared files after branch integration.",
       ],
-      challenges:
+      architecture:
         "The preference-based broadcast could match hundreds of users, so instead of looping I used Supabase's bulk insert — passing an array to .insert() — collapsing it to a single database round trip regardless of match count. Row-level security initially blocked moderators from inserting notifications for other users, since the standard auth.uid() = user_id policy fails when the IDs differ; the fix was a separate INSERT policy using auth.uid() is not null, while the existing SELECT policy still ensures users only read their own. Real-time postgres_changes payloads only carry the raw changed row with no joins, so new reports arrived without location or feature type — resolved with a follow-up fetchSingleReport call keyed on the payload ID before prepending to state. Finally, Supabase Realtime WebSocket connections drop when a Mac sleeps, so notifications sent during sleep never appeared; a visibilitychange listener re-runs fetchNotifications() when the tab reactivates, catching missed messages on wake without duplicating subscriptions.",
     },
   },
@@ -89,12 +89,10 @@ export const projects: Project[] = [
         "I built this project to apply what I had learned in my first-year AI module to a real problem. We had covered core machine learning models such as linear models and random forests, and I wanted practical experience using them beyond classwork. I chose financial time-series data specifically because it is more challenging than a standard static dataset: patterns shift over time, noise is high, and evaluation has to be handled carefully to avoid misleading results. That made it a strong test of whether I could apply machine learning properly in a realistic setting, while also pushing me to explore methods like gradient boosting beyond the module.",
       solution:
         "I developed a full-stack web application using Python, Flask, Scikit-learn, and Plotly to predict S&P 500 directional movements from historical market data. I built a pipeline that transformed raw OHLCV data into 25+ technical indicators, including RSI, MACD, Bollinger Bands, and lag-based features, then used these to train and compare models such as Random Forest and Gradient Boosting. A key part of the project was not just generating features, but testing which combinations were actually useful. Rather than assuming that more features would lead to better performance, I experimented with different feature subsets and compared their results systematically — testing groups of indicators, observing how they changed model behaviour, and using repeated evaluation to identify which sets were most predictive and which added noise. To keep this realistic, I implemented walk-forward validation, ensuring the models were always tested on future data. I also built interactive dashboards to visualise results, compare models, and make the experimentation process easier to interpret and extend.",
-      challenges:
+      architecture:
         "The main challenge was that financial forecasting is inherently noisy, so building a model was much easier than building one that performed reliably. One of the hardest parts was deciding how to test features properly, because a feature that looked helpful in one setup could easily prove unstable over time. That meant thinking carefully about methodology as well as modelling: how to compare feature sets fairly, avoid data leakage, and judge whether apparent improvements were meaningful or just random variation. Another challenge was moving from a machine learning model on its own to a complete application, which meant building a more robust data pipeline, handling real market data cleanly, and presenting results usefully rather than just technically correctly.",
-      learning:
-        "The project taught me that applied machine learning is not just about training a model and reporting accuracy. Using walk-forward validation, the system achieved around 57% directional accuracy, which outperformed a random baseline but was still lower than I had initially hoped. That was an important outcome in itself, because it taught me to evaluate technical work honestly: a sound pipeline and a promising idea do not automatically mean a strong real-world solution. Just as importantly, experimenting with feature subsets showed me that model performance depends as much on the quality and relevance of inputs as on the model itself.",
-      roadmap:
-        "If I developed the project further, I would focus on improving robustness rather than simply chasing a higher accuracy figure. That would include testing richer feature sets, comparing additional models, and exploring whether external signals such as financial news or text data could add useful context. I would also improve the product side by making the experimentation workflow more modular and strengthening monitoring so model behaviour could be tracked more effectively over time.",
+      learnings:
+        "The project taught me that applied machine learning is not just about training a model and reporting accuracy. Using walk-forward validation, the system achieved around 57% directional accuracy, which outperformed a random baseline but was still lower than I had initially hoped. That was an important outcome in itself, because it taught me to evaluate technical work honestly: a sound pipeline and a promising idea do not automatically mean a strong real-world solution. Just as importantly, experimenting with feature subsets showed me that model performance depends as much on the quality and relevance of inputs as on the model itself. If I developed the project further, I would focus on improving robustness rather than chasing a higher accuracy figure — testing richer feature sets, comparing additional models, and exploring whether external signals such as financial news or text data could add useful context, while making the experimentation workflow more modular and strengthening monitoring so model behaviour could be tracked over time.",
     },
   },
   {
@@ -117,12 +115,10 @@ export const projects: Project[] = [
         "PyMastery came from a simple problem: students often revise consistently, but not always effectively. Flashcards were common, but usually reviewed in a fixed way rather than based on what a learner was actually close to forgetting. I wanted to build something that used learning science to make revision more targeted and useful.",
       solution:
         "I built PyMastery, a desktop flashcard platform using Python, SQLite, Tkinter, and Matplotlib. Before building it, I looked into spaced repetition and the idea that revision is most effective when timed around likely forgetting, not repeated uniformly. That led me to design the system around a custom SM-2 based algorithm. After each review, the user's performance updated the next review date: cards recalled well were spaced further apart, while weaker cards returned sooner. I supported this with a SQLite database to track card metadata, progress, and review history, and added visualisations so users could see topic trends and card-level performance over time.",
-      challenges:
+      architecture:
         "The hardest part was making the platform genuinely adaptive rather than just functional. The algorithm needed to reflect real learning behaviour, and the data had to be structured reliably enough to support accurate scheduling over time. I also had to balance technical accuracy with usability so the system felt practical for repeated study, not just correct in theory.",
-      learning:
-        "The project taught me that useful software starts with understanding the real problem, then iterating based on evidence. By testing the system with students and refining it using feedback and performance data, I improved flashcard recall accuracy from 62% to 84% after two weeks. More broadly, it showed me how algorithm design, user research, and product thinking work best when combined.",
-      roadmap:
-        "If I developed PyMastery further, I would focus on deeper personalisation, stronger learning analytics, and a web-based version that supports cross-device use. I would also be interested in exploring more advanced recommendation logic based on broader study patterns, not just individual card history.",
+      learnings:
+        "The project taught me that useful software starts with understanding the real problem, then iterating based on evidence. By testing the system with students and refining it using feedback and performance data, I improved flashcard recall accuracy from 62% to 84% after two weeks. More broadly, it showed me how algorithm design, user research, and product thinking work best when combined. If I developed PyMastery further, I would focus on deeper personalisation, stronger learning analytics, and a web-based version supporting cross-device use, and explore more advanced recommendation logic based on broader study patterns rather than individual card history.",
     },
   },
   {

@@ -15,9 +15,9 @@ const spaceGrotesk = Space_Grotesk({
 });
 
 export const metadata: Metadata = {
-  title: "Paulino Espiritu — Portfolio",
+  title: "Paulino (Thirdy) Espiritu: Portfolio",
   description:
-    "AI & machine learning portfolio — research, projects, and case studies by Paulino Espiritu.",
+    "AI & machine learning portfolio: research, projects, and case studies by Paulino Espiritu.",
 };
 
 export default function RootLayout({

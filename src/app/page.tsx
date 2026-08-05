@@ -3,11 +3,11 @@ import { projects } from "@/lib/projects";
 
 const interests = [
   "Machine learning",
-  "Medical AI & imaging",
+  "Medical AI",
+  "Computer vision",
   "Time-series modelling",
-  "Learning science",
-  "Full-stack development",
   "Data visualization",
+  "Full-stack development",
 ];
 
 const experience = [
@@ -15,43 +15,41 @@ const experience = [
     role: "AI Research Intern",
     org: "University of Birmingham",
     period: "Jun 2026 — Present",
-    detail:
-      "Own Stage 1 of a multi-stage NHS research programme predicting treatment response in wet AMD. Adapted RETFound (a ViT-Large retinal foundation model) to detect intraretinal fluid, subretinal fluid, and pigment epithelial detachment from OCT scans; ran an ablation across four fine-tuning strategies and enforced eye-level train/test splits across 3,049 B-scans from 156 eyes to remove patient-level leakage.",
+    detail: [
+      "Own Stage 1 of a multi-stage NHS research project predicting treatment burden in wet AMD.",
+      "Adapted RETFound (a ViT-Large retinal foundation model) to detect intraretinal fluid, subretinal fluid, and pigment epithelial detachment from OCT scans.",
+      "Ran ablations across four fine-tuning strategies, and different model arms, to compare adaptation depth and model performance.",
+      "Enforced eye-level train/test splits across 3,049 B-scans from 156 eyes to remove patient-level leakage.",
+    ],
   },
   {
     role: "President",
     org: "Filipino Society, University of Birmingham",
     period: "Sep 2024 — Jul 2025",
-    detail:
-      "Led a 9-person committee and acted as the main representative to the student union. Drove a 500% increase in sponsorships, 200% budget growth, and record membership, while running event logistics, risk assessments, and collaborations with societies across the UK.",
-  },
-  {
-    role: "Software Engineering Job Simulation",
-    org: "JPMorgan Chase (Forage)",
-    period: "Jul 2024",
-    detail:
-      "Restored web-app functionality by debugging and refactoring repository files, and built a real-time data-visualisation dashboard with Perspective for monitoring financial feeds. Worked with Agile workflows, Git version control, and API integration.",
-  },
-  {
-    role: "Social Secretary",
-    org: "Filipino Society, University of Birmingham",
-    period: "Dec 2023 — Jul 2024",
-    detail:
-      "Planned cross-society events and served as the main point of communication, briefing committees on logistics. Created promotional content and semester event timelines that grew the society's following by over 15%.",
+    detail: [
+      "Led a 9-person committee and acted as the main representative to the student union.",
+      "Drove a 500% increase in sponsorships, 200% budget growth, and record membership in a year.",
+      "Ran event logistics, risk assessments, and collaborations with societies across the UK.",
+    ],
   },
   {
     role: "Kitchen Assistant",
     org: "J D Wetherspoon",
     period: "Jul 2023 — Oct 2023",
-    detail:
-      "Supported kitchen operations by restocking ingredients and equipment and keeping a clean, organised workspace. Adhered to food safety and hygiene regulations throughout preparation and storage, working collaboratively with the kitchen team to maintain high standards.",
+    detail: [
+      "Supported kitchen operations by restocking ingredients and equipment and keeping a clean, organised workspace.",
+      "Adhered to food safety and hygiene regulations throughout preparation and storage.",
+      "Worked collaboratively with the kitchen team to maintain high standards.",
+    ],
   },
   {
     role: "Student Ambassador",
     org: "St Brendan's Sixth Form College",
     period: "Oct 2022 — Jul 2023",
-    detail:
-      "Toured prospective students and parents around campus on open days, and delivered A-Level Chemistry and Physics overview presentations — including simplified practical demonstrations — to help GCSE students understand the courses.",
+    detail: [
+      "Toured prospective students and parents around campus on open days.",
+      "Delivered A-Level Chemistry and Physics overview presentations, including simplified practical demonstrations, to help GCSE students understand the courses.",
+    ],
   },
 ];
 
@@ -120,13 +118,13 @@ function Section({
   return (
     <section
       id={id}
-      className="mx-auto w-full max-w-3xl border-t border-border px-6 py-20 sm:py-24"
+      className="mx-auto w-full max-w-4xl border-t border-border px-6 py-20 sm:py-24"
     >
       <div className="mb-10 flex items-baseline gap-4">
         <span className="font-mono text-xs font-medium uppercase tracking-widest text-accent-strong">
           {label}
         </span>
-        <h2 className="font-display text-2xl font-semibold tracking-tight sm:text-3xl">
+        <h2 className="font-display text-4xl font-semibold tracking-tight sm:text-5xl">
           {title}
         </h2>
       </div>
@@ -163,7 +161,7 @@ export default function Home() {
 
       {/* Hero */}
       <section className="mx-auto flex w-full max-w-3xl flex-col justify-center px-6 py-24 sm:py-32">
-        <p className="mb-6 font-mono text-xs font-medium uppercase tracking-widest text-accent-strong">
+        <p className="mb-6 font-mono text-sm font-medium uppercase tracking-widest text-accent-strong">
           AI &amp; Machine Learning
         </p>
         <h1 className="font-display text-5xl font-bold leading-[1.02] tracking-tight sm:text-7xl">
@@ -172,7 +170,7 @@ export default function Home() {
           that holds up
           <span className="text-accent-strong">.</span>
         </h1>
-        <p className="mt-8 max-w-xl text-lg leading-relaxed text-muted-foreground">
+        <p className="mt-8 max-w-2xl text-xl leading-relaxed text-muted-foreground">
           I&apos;m a Computer Science student and AI researcher working on medical
           imaging and applied machine learning. I care about rigorous evaluation —
           honest baselines, no data leakage, and results you can trust. Below: what
@@ -207,14 +205,14 @@ export default function Home() {
               }`}
             >
               <div>
-                <p className="font-mono text-xs text-muted-foreground">
+                <p className="font-mono text-sm text-muted-foreground">
                   {ed.period}
                 </p>
-                <p className="mt-1 font-display font-semibold">{ed.school}</p>
+                <p className="mt-1 font-display text-lg font-semibold">{ed.school}</p>
               </div>
               <div>
-                <p className="font-medium">{ed.credential}</p>
-                <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
+                <p className="text-lg font-medium">{ed.credential}</p>
+                <p className="mt-1 text-lg leading-relaxed text-muted-foreground">
                   {ed.detail}
                 </p>
               </div>
@@ -234,16 +232,27 @@ export default function Home() {
               }`}
             >
               <div>
-                <p className="font-mono text-xs text-muted-foreground">
+                <p className="font-mono text-sm text-muted-foreground">
                   {job.period}
                 </p>
-                <p className="mt-1 font-display font-semibold">{job.org}</p>
+                <p className="mt-1 font-display text-lg font-semibold">{job.org}</p>
               </div>
               <div>
-                <p className="font-medium">{job.role}</p>
-                <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
-                  {job.detail}
-                </p>
+                <p className="text-lg font-medium">{job.role}</p>
+                <ul className="mt-2 flex flex-col gap-1.5">
+                  {job.detail.map((point) => (
+                    <li
+                      key={point}
+                      className="flex gap-2.5 text-lg leading-relaxed text-muted-foreground"
+                    >
+                      <span
+                        aria-hidden="true"
+                        className="mt-[0.5rem] h-1 w-1 shrink-0 rounded-full bg-accent"
+                      />
+                      <span>{point}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
             </li>
           ))}
@@ -259,14 +268,14 @@ export default function Home() {
               className="group flex flex-col rounded-2xl border border-border bg-card p-6 transition-colors hover:border-foreground"
             >
               <div className="mb-3 flex items-center justify-between">
-                <span className="font-mono text-xs text-muted-foreground">
+                <span className="font-mono text-sm text-muted-foreground">
                   {project.year}
                 </span>
                 <div className="flex flex-wrap justify-end gap-1.5">
                   {project.tags.map((tag) => (
                     <span
                       key={tag}
-                      className="rounded-full bg-muted px-2 py-0.5 text-[11px] text-muted-foreground"
+                      className="rounded-full bg-muted px-2 py-0.5 text-xs text-muted-foreground"
                     >
                       {tag}
                     </span>
@@ -275,15 +284,15 @@ export default function Home() {
               </div>
 
               <Link href={`/projects/${project.slug}`} className="flex-1">
-                <h3 className="font-display text-xl font-semibold tracking-tight">
+                <h3 className="font-display text-2xl font-semibold tracking-tight">
                   {project.title}
                 </h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                <p className="mt-2 text-lg leading-relaxed text-muted-foreground">
                   {project.summary}
                 </p>
               </Link>
 
-              <div className="mt-6 flex items-center gap-4 text-sm font-medium">
+              <div className="mt-6 flex items-center gap-4 text-base font-medium">
                 <Link
                   href={`/projects/${project.slug}`}
                   className="inline-flex items-center gap-1.5 text-accent-strong transition-colors hover:text-accent-hover"
@@ -314,7 +323,7 @@ export default function Home() {
           {interests.map((item) => (
             <li
               key={item}
-              className="rounded-full border border-border bg-card px-4 py-2 text-sm text-card-foreground"
+              className="rounded-full border border-border bg-card px-4 py-2 text-lg text-card-foreground"
             >
               {item}
             </li>
@@ -324,7 +333,7 @@ export default function Home() {
 
       {/* Contact */}
       <Section id="contact" label="05" title="Get in touch">
-        <p className="max-w-xl text-lg leading-relaxed text-muted-foreground">
+        <p className="max-w-2xl text-xl leading-relaxed text-muted-foreground">
           I&apos;m open to new work and collaborations. The fastest way to reach me
           is email — I read everything.
         </p>
@@ -336,7 +345,7 @@ export default function Home() {
             paulinoespiritu25@gmail.com
             <ArrowUpRight className="h-4 w-4" />
           </a>
-          <div className="flex items-center gap-5 text-sm text-muted-foreground">
+          <div className="flex items-center gap-5 text-base text-muted-foreground">
             <a
               href="https://github.com/cpu-espiritu"
               target="_blank"
@@ -357,7 +366,7 @@ export default function Home() {
         </div>
       </Section>
 
-      <footer className="mx-auto w-full max-w-3xl border-t border-border px-6 py-10">
+      <footer className="mx-auto w-full max-w-4xl border-t border-border px-6 py-10">
         <p className="text-xs text-muted-foreground">
           © {new Date().getFullYear()} Paulino Espiritu. Built with Next.js.
         </p>

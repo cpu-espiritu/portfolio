@@ -1,11 +1,11 @@
 @import "tailwindcss";
 
 /* =========================================================================
-   Portfolio Design System — Exaggerated Minimalism + Scarlet accent
+   Portfolio Design System: Exaggerated Minimalism + Scarlet accent
    Style:  Bold minimalism, oversized type, high contrast, negative space
    Fonts:  Space Grotesk (display) / Archivo (body)
    Accent: Scarlet red, used sparingly (links, CTA, marks, focus ring)
-   Motion: Low — 150–300ms, prefers-reduced-motion respected
+   Motion: Low, 150-300ms, prefers-reduced-motion respected
    ========================================================================= */
 
 :root {
@@ -23,7 +23,7 @@
   --on-primary: #ffffff;
   --secondary: #3f3f46;
 
-  /* Scarlet accent — sparing use */
+  /* Scarlet accent, sparing use */
   --accent: #d92d20;        /* fills / CTA background (white text ~4.6:1) */
   --accent-strong: #c0221c; /* accent-colored TEXT on light bg (~5.5:1) */
   --accent-hover: #b42318;
@@ -78,7 +78,7 @@
   --font-sans: var(--font-archivo);
   --font-display: var(--font-space-grotesk);
 
-  /* Spacing scale — standard (density 4/10) */
+  /* Spacing scale: standard (density 4/10) */
   --spacing-section: 6rem;
 }
 

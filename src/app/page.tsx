@@ -14,7 +14,7 @@ const experience = [
   {
     role: "AI Research Intern",
     org: "University of Birmingham",
-    period: "Jun 2026 — Present",
+    period: "Jun 2026 - Present",
     detail: [
       "Own Stage 1 of a multi-stage NHS research project predicting treatment burden in wet AMD.",
       "Adapted RETFound (a ViT-Large retinal foundation model) to detect intraretinal fluid, subretinal fluid, and pigment epithelial detachment from OCT scans.",
@@ -25,7 +25,7 @@ const experience = [
   {
     role: "President",
     org: "Filipino Society, University of Birmingham",
-    period: "Sep 2024 — Jul 2025",
+    period: "Sep 2024 - Jul 2025",
     detail: [
       "Led a 9-person committee and acted as the main representative to the student union.",
       "Drove a 500% increase in sponsorships, 200% budget growth, and record membership in a year.",
@@ -35,7 +35,7 @@ const experience = [
   {
     role: "Kitchen Assistant",
     org: "J D Wetherspoon",
-    period: "Jul 2023 — Oct 2023",
+    period: "Jul 2023 - Oct 2023",
     detail: [
       "Supported kitchen operations by restocking ingredients and equipment and keeping a clean, organised workspace.",
       "Adhered to food safety and hygiene regulations throughout preparation and storage.",
@@ -45,7 +45,7 @@ const experience = [
   {
     role: "Student Ambassador",
     org: "St Brendan's Sixth Form College",
-    period: "Oct 2022 — Jul 2023",
+    period: "Oct 2022 - Jul 2023",
     detail: [
       "Toured prospective students and parents around campus on open days.",
       "Delivered A-Level Chemistry and Physics overview presentations, including simplified practical demonstrations, to help GCSE students understand the courses.",
@@ -57,13 +57,13 @@ const education = [
   {
     school: "University of Birmingham",
     credential: "BSc Computer Science",
-    period: "2024 — Present",
+    period: "2024 - Present",
     detail: "Coursework spanning AI/ML, algorithms, and software engineering.",
   },
   {
     school: "St Brendan's Sixth Form College",
     credential: "A-Levels: Computer Science, Chemistry, Physics",
-    period: "2021 — 2023",
+    period: "2021 - 2023",
     detail: "Foundation in computing and the sciences.",
   },
 ];
@@ -172,7 +172,7 @@ export default function Home() {
         </h1>
         <p className="mt-8 max-w-2xl text-xl leading-relaxed text-muted-foreground">
           I&apos;m a Computer Science student and AI researcher working on medical
-          imaging and applied machine learning. I care about rigorous evaluation —
+          imaging and applied machine learning. I care about rigorous evaluation:
           honest baselines, no data leakage, and results you can trust. Below: what
           I&apos;m into, where I&apos;ve worked, and a few projects with full case
           studies.
@@ -335,7 +335,7 @@ export default function Home() {
       <Section id="contact" label="05" title="Get in touch">
         <p className="max-w-2xl text-xl leading-relaxed text-muted-foreground">
           I&apos;m open to new work and collaborations. The fastest way to reach me
-          is email — I read everything.
+          is email. I read everything.
         </p>
         <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
           <a

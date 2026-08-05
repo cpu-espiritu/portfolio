@@ -15,7 +15,7 @@ export async function generateMetadata({
   const { slug } = await params;
   const project = getProject(slug);
   if (!project) return { title: "Project not found" };
-  return { title: `${project.title} — Case study`, description: project.summary };
+  return { title: `${project.title} · Case study`, description: project.summary };
 }
 
 function ArrowUpRight() {
@@ -178,7 +178,7 @@ export default async function CaseStudy({
           </ul>
         </section>
 
-        {/* Narrative case study — only the sections that exist */}
+        {/* Narrative case study: only the sections that exist */}
         {cs && (
           <div className="mt-12 flex flex-col gap-12">
             {cs.context && <Prose heading="Context & Problem">{cs.context}</Prose>}
